@@ -19,5 +19,14 @@ origin	https://github.com/raspberrypi/linux.git (push)
 355bbe0f8 (grafted, HEAD, tag: 1.20230306, tag: 1.20230106) imx708: Do not reset vblank to a default value
 
 ```
+## build guide
+### config
+> make with Debug information as much as possible, enable DWARF related configs.
+> make with GDB script support ( CONFIG_GDB_SCRIPT )
+```
+make -j12 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=../out bcmrpi3_defconfig
 
+make -j12 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=../out menuconfig
+make -j12 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=../out
+```
 
