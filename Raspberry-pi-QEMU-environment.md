@@ -30,3 +30,27 @@ make -j12 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=../out menuconfig
 make -j12 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=../out
 ```
 
+make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=out modules -j$(nproc)
+
+3. Install Modules to a Temporary Directory
+
+make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=out INSTALL_MOD_PATH=mod_temp modules_install
+
+This installs modules into mod_temp/lib/modules/$(KERNEL_VERSION)/
+4. Copy Modules into Your Root Filesystem
+
+Assuming your Raspberry Pi root filesystem is in rasp/disk.qcow2, you need to mount or access it.
+
+Use guestmount (from libguestfs-tools) or loop-mount:
+
+sudo apt install libguestfs-tools
+guestmount -a rasp/disk.qcow2 -m /dev/sda2 --rw rasp-rootfs
+
+Then copy:
+
+sudo cp -r mod_temp/lib/modules/* rasp-rootfs/lib/modules/
+
+When done:
+
+sudo guestunmount rasp-rootfs
+
