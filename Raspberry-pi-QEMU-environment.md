@@ -16,7 +16,9 @@ git remote -v
 origin	https://github.com/raspberrypi/linux.git (fetch)
 origin	https://github.com/raspberrypi/linux.git (push)
 
-355bbe0f8 (grafted, HEAD, tag: 1.20230306, tag: 1.20230106) imx708: Do not reset vblank to a default value
+355bbe0f8 (grafted, HEAD, tag: 1.20230306, tag: 1.20230106) 
+
+imx708: Do not reset vblank to a default value
 
 ```
 ## build guide
