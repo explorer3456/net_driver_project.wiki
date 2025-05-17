@@ -52,4 +52,18 @@ sudo cp -r mod_temp/lib/modules/* rasp-rootfs/lib/modules/
 
 sudo guestunmount rasp-rootfs
 ```
-
+### QEMU commnad
+```
+qemu-system-aarch64 \                                                                                                                          
+        -s \                                                                                                                                   
+        -S \                                                                                                                                   
+        -machine raspi3b \                                                                                                                     
+        -sd /home/jhkim/project/rasp/disk.qcow2 \                                                                                              
+        -serial mon:stdio \                                                                                                                    
+        -kernel /home/jhkim/project/pcd_driver/output/linux/arch/arm64/boot/Image.gz \                                                         
+        -dtb /home/jhkim/project/pcd_driver/output/linux/arch/arm64/boot/dts/broadcom/bcm2710-rpi-3-b-plus.dtb \                                  
+        -append "earlycon=p1011,0x3F201000 rw earlyprintk loglevel=8 console=ttyAMA0,115200 rootdelay=1 root=/dev/mmcblk0p2 rootwait modules-load=dwc2,usbnet,asix" \         -usb -device usb-mouse -device usb-kbd \                                                                                               
+        -netdev user,id=net0,hostfwd=tcp::2222-:22 \                                                                                           
+        -device usb-net,netdev=net0 \                                                                                                          
+        -nographic 
+```
